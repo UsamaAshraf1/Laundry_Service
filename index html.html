@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Umm Swayya Laundry | Al Khor, Qatar</title>
+  <!-- Google Fonts + Font Awesome (clean, modern style) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf5;
+      color: #1a2c2e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / navigation */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #2b5e4c, #1e7b5e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo p {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #5f7f6e;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c423f;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #1e7b5e;
+    }
+
+    .btn-outline {
+      border: 1.5px solid #1e7b5e;
+      background: transparent;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1e7b5e;
+      transition: 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      background: #1e7b5e;
+      color: white;
+    }
+
+    .btn-solid {
+      background: #1e7b5e;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      font-family: inherit;
+      box-shadow: 0 4px 8px rgba(30, 123, 94, 0.2);
+    }
+
+    .btn-solid:hover {
+      background: #145c46;
+      transform: translateY(-2px);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 70px 0 60px;
+      background: linear-gradient(120deg, #fef9ef 0%, #f2f7f2 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-content .badge {
+      background: #e0f2e9;
+      color: #1e7b5e;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #1e3a38;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #4a5b57;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 20px;
+    }
+
+    .stat-item h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1e7b5e;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: #d9e8e2;
+      border-radius: 40px;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 10% 30%, rgba(255,255,210,0.3) 2%, transparent 2.5%);
+      background-size: 28px 28px;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+
+    .hero-image i {
+      font-size: 120px;
+      color: #2b5e4c;
+      opacity: 0.8;
+    }
+
+    /* Services section */
+    .services {
+      padding: 80px 0;
+      background: #ffffff;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1e3a38;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px auto;
+      color: #5f7f6e;
+      font-size: 1.1rem;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .service-card {
+      background: #fefcf7;
+      border-radius: 28px;
+      padding: 32px 24px;
+      flex: 1 1 260px;
+      max-width: 280px;
+      text-align: center;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+      border: 1px solid #ecf3ef;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #cfe6de;
+      box-shadow: 0 20px 28px -12px rgba(30, 123, 94, 0.12);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      color: #1e7b5e;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: #5f6e68;
+      font-size: 0.95rem;
+    }
+
+    /* About / Location special */
+    .about-location {
+      background: #f4f9f5;
+      padding: 80px 0;
+    }
+
+    .about-flex {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: #1e3a38;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: #385e54;
+    }
+
+    .location-highlight {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 16px 20px;
+      border-radius: 60px;
+      width: fit-content;
+      margin-top: 16px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+
+    .location-highlight i {
+      font-size: 1.8rem;
+      color: #1e7b5e;
+    }
+
+    .about-img {
+      flex: 1;
+      background: #cbe3da;
+      border-radius: 36px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      background: linear-gradient(145deg, #e2f0ea, #cde3db);
+    }
+
+    .about-img i {
+      font-size: 80px;
+      color: #2b5e4c;
+    }
+
+    .about-img span {
+      font-weight: 500;
+      color: #2b5e4c;
+    }
+
+    /* Pricing / packages */
+    .pricing {
+      padding: 80px 0;
+      background: white;
+    }
+
+    .price-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .price-card {
+      background: #fefcf7;
+      border-radius: 32px;
+      padding: 32px 28px;
+      flex: 1 1 260px;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e6f0eb;
+      transition: 0.2s;
+    }
+
+    .price-card.popular {
+      border-top: 5px solid #1e7b5e;
+      background: #ffffff;
+      transform: scale(1.02);
+      box-shadow: 0 20px 30px -12px rgba(30,123,94,0.2);
+    }
+
+    .price-card h3 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1e7b5e;
+      margin: 20px 0;
+    }
+
+    .price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #708d81;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .price-card li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .price-card li i {
+      color: #1e7b5e;
+      width: 20px;
+    }
+
+    /* booking form section */
+    .booking {
+      background: #1e3a38;
+      color: white;
+      padding: 70px 0;
+    }
+
+    .booking .section-title {
+      color: white;
+    }
+
+    .booking .section-sub {
+      color: #d0e2db;
+    }
+
+    .form-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 40px;
+      padding: 36px 32px;
+      color: #1a2c2e;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #dce9e3;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fefefe;
+      transition: 0.2s;
+    }
+
+    .form-group textarea {
+      border-radius: 28px;
+      resize: vertical;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #1e7b5e;
+      box-shadow: 0 0 0 3px rgba(30,123,94,0.2);
+    }
+
+    .btn-block {
+      width: 100%;
+      background: #1e7b5e;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-block:hover {
+      background: #0c5e46;
+    }
+
+    /* footer */
+    .footer {
+      background: #0f2623;
+      color: #cbdcd6;
+      padding: 48px 0 24px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #bbd4cb;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    .footer-social a {
+      font-size: 1.5rem;
+      margin-right: 18px;
+      color: #bbd4cb;
+      transition: 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #2b4d47;
+      padding-top: 28px;
+      font-size: 0.85rem;
+    }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .nav-flex {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .hero-stats {
+        justify-content: space-between;
+      }
+      .price-card.popular {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>Umm Swayya Laundry</h1>
+      <p>✨ Al Khor • Premium Care since 2012</p>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul>
+    <button class="btn-outline" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">+974 5512 3456</button>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge"><i class="fas fa-star-of-life"></i> Family-owned in Al Khor</span>
+        <h1>Freshness delivered <br> to your doorstep</h1>
+        <p>Umm Swayya Laundry – professional dry cleaning, wash & fold, and eco-friendly care. Serving Al Khor, Al Bayt Stadium area, and whole Simaisma.</p>
+        <button class="btn-solid" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Get Free Pickup <i class="fas fa-arrow-right"></i></button>
+        <div class="hero-stats">
+          <div class="stat-item"><h3>4.9★</h3><span>Google Rating</span></div>
+          <div class="stat-item"><h3>2K+</h3><span>Happy Families</span></div>
+          <div class="stat-item"><h3>2h</h3><span>Express Service</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-tshirt"></i>   <i class="fas fa-jug-detergent"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">Premium Laundry Services</h2>
+      <div class="section-sub">We handle your garments with the utmost care — from daily wear to delicate traditional fabrics</div>
+      <div class="cards-grid">
+        <div class="service-card"><div class="service-icon"><i class="fas fa-water"></i></div><h3>Wash & Fold</h3><p>Eco-friendly detergents, separate cycles, neatly folded & packed.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-tshirt"></i></div><h3>Dry Cleaning</h3><p>Expert stain removal & steam finishing for suits, abayas, kanduras.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-iron"></i></div><h3>Ironing Only</h3><p>Crisp professional ironing, delivered on hangers or folded.</p></div>
+        <div class="service-card"><div class="service-icon"><i class="fas fa-home"></i></div><h3>Home Pickup/Delivery</h3><p>Free collection & delivery across Al Khor & surrounding areas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & About (special Al Khor vibe) -->
+  <section class="about-location">
+    <div class="container about-flex">
+      <div class="about-text">
+        <h2>Your trusted laundry in <span style="color:#1e7b5e;">Al Khor, Qatar</span></h2>
+        <p>Umm Swayya Laundry is proudly rooted in the heart of Al Khor. We combine modern equipment with time-honored attention to detail. Whether you need everyday laundry or delicate wedding garments, our team ensures perfection.</p>
+        <p>📍 Located near Al Khor Mall, we offer express 2-hour service for urgent needs. Same-day delivery for orders before 12 PM.</p>
+        <div class="location-highlight">
+          <i class="fas fa-map-marker-alt"></i>
+          <span><strong>Umm Swayya St, Building 15, Al Khor</strong> — Call us: 5512 3456</span>
+        </div>
+      </div>
+      <div class="about-img">
+        <i class="fas fa-store"></i>
+        <span>🏆 Best Local Laundry 2024</span>
+        <i class="fas fa-truck-fast"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & packages -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <h2 class="section-title">Simple & transparent pricing</h2>
+      <div class="section-sub">No hidden fees — choose the plan that fits your lifestyle</div>
+      <div class="price-cards">
+        <div class="price-card">
+          <h3>Express Wash</h3>
+          <div class="price">12 QR<small>/kg</small></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Wash, dry & fold</li>
+            <li><i class="fas fa-check-circle"></i> Eco hypoallergenic</li>
+            <li><i class="fas fa-check-circle"></i> 24h turnaround</li>
+          </ul>
+          <button class="btn-outline" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book now</button>
+        </div>
+        <div class="price-card popular">
+          <h3>Family Plan</h3>
+          <div class="price">10 QR<small>/kg</small></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Free pickup/delivery</li>
+            <li><i class="fas fa-check-circle"></i> Premium softeners</li>
+            <li><i class="fas fa-check-circle"></i> Priority support</li>
+            <li><i class="fas fa-check-circle"></i> Fold & organize</li>
+          </ul>
+          <button class="btn-solid" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Subscribe →</button>
+        </div>
+        <div class="price-card">
+          <h3>Dry Clean</h3>
+          <div class="price">18 QR<small>/piece</small></div>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> Suits / Abayas / Thobes</li>
+            <li><i class="fas fa-check-circle"></i> Stain specialist</li>
+            <li><i class="fas fa-check-circle"></i> Eco-friendly solvents</li>
+          </ul>
+          <button class="btn-outline" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Try dry clean</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form (WhatsApp / request) -->
+  <section id="booking" class="booking">
+    <div class="container">
+      <h2 class="section-title">Request pickup or schedule service</h2>
+      <div class="section-sub">We’ll contact you within 30 minutes to confirm your laundry slot in Al Khor.</div>
+      <div class="form-card">
+        <form id="laundryForm">
+          <div class="form-group">
+            <input type="text" id="fullName" placeholder="Full name *" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder="WhatsApp / Phone *" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="address" placeholder="Area in Al Khor (e.g. Umm Swayya, Al Huwailah)" required>
+          </div>
+          <div class="form-group">
+            <select id="serviceType" required>
+              <option value="">Select service type</option>
+              <option>Wash & Fold (per kg)</option>
+              <option>Dry Cleaning (per piece)</option>
+              <option>Ironing Only</option>
+              <option>Combo: Wash + Iron</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea rows="2" id="notes" placeholder="Additional notes: prefer eco-detergent, pick up time, etc."></textarea>
+          </div>
+          <button type="submit" class="btn-block"><i class="fab fa-whatsapp"></i> Send Request (WhatsApp)</button>
+          <p style="font-size: 0.75rem; margin-top: 18px; text-align: center;">We reply instantly on WhatsApp or SMS. Free pickup all over Al Khor city.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Umm Swayya Laundry</h4>
+        <p>📍 Al Khor, Qatar - Near Al Khor Park<br>✉️ hello@ummswayyalaundry.qa<br>📞 +974 5512 3456</p>
+      </div>
+      <div class="footer-col">
+        <h4>Service Hours</h4>
+        <p>Sat - Thu: 8:00 AM – 10:00 PM<br>Friday: 2:00 PM – 10:00 PM<br>Delivery available 7 days</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p style="margin-top: 12px;">⭐ Trusted by 2,000+ families in Al Khor</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Umm Swayya Laundry Services – Al Khor, Qatar. Fresh & ethical care.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // booking form handler: simulate WhatsApp message with pre-filled details
+  const form = document.getElementById('laundryForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const service = document.getElementById('serviceType').value;
+    const notes = document.getElementById('notes').value.trim();
+    
+    if (!name || !phone || !address || !service) {
+      alert('Please fill in all required fields: Name, Phone, Address, and Service type.');
+      return;
+    }
+    
+    // phone number validation basic
+    const phoneRegex = /^[\+\d\s\-\(\)]{7,20}$/;
+    if (!phoneRegex.test(phone)) {
+      alert('Please enter a valid phone number (including country code if needed).');
+      return;
+    }
+    
+    // Construct WhatsApp message
+    let message = `🕌 *Umm Swayya Laundry - New Booking Request*%0A%0A`;
+    message += `👤 *Name:* ${encodeURIComponent(name)}%0A`;
+    message += `📞 *Phone:* ${encodeURIComponent(phone)}%0A`;
+    message += `📍 *Address in Al Khor:* ${encodeURIComponent(address)}%0A`;
+    message += `🧺 *Service:* ${encodeURIComponent(service)}%0A`;
+    if(notes) message += `📝 *Notes:* ${encodeURIComponent(notes)}%0A`;
+    message += `%0A✅ *Request from website - Please confirm pickup time.*`;
+    
+    // Use business whatsapp number (placeholder), but we'll open WhatsApp chat with the provided number? Actually best practice: we open chat with customer? Or open support number.
+    // For realistic laundry, we send message to shop's whatsapp: +97455123456.
+    const businessNumber = '97455123456';  // our business whatsapp (Umm Swayya Laundry)
+    const whatsappUrl = `https://wa.me/${businessNumber}?text=${message}`;
+    
+    // Open WhatsApp in new tab
+    window.open(whatsappUrl, '_blank');
+    
+    // Optional: show success alert
+    alert(`Thank you ${name}! You'll be redirected to WhatsApp to confirm your laundry request. We'll serve you in Al Khor promptly.`);
+    
+    // Optionally reset few fields but keep for convenience
+    // form.reset(); // we may leave as is but not mandatory
+  });
+  
+  // Smooth internal links for all anchor tags
+  document.querySelectorAll('.nav-links a, .btn-outline, .btn-solid').forEach(anchor => {
+    anchor.addEventListener('click', function(event) {
+      const hash = this.getAttribute('href');
+      if(hash && hash.startsWith('#') && hash !== '#') {
+        const target = document.querySelector(hash);
+        if(target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+  
+  // Additional dynamic badge for location highlight
+  console.log("Umm Swayya Laundry | Al Khor - same day service ready");
+</script>
+</body>
+</html>
